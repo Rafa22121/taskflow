@@ -1,0 +1,149 @@
+/* DashboardPage.module.css */
+
+.page {
+  min-height: 100vh;
+  background: #0f0f13;
+  color: #f0f0f8;
+}
+
+.main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.welcome {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #f0f0f8;
+  margin: 0 0 0.25rem;
+  font-family: 'Georgia', serif;
+}
+
+.summary {
+  color: #666;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.newBtn {
+  background: #a78bfa;
+  color: #0f0f13;
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 1.3rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.newBtn:hover {
+  background: #c4b5fd;
+}
+
+/* Stat cards */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.statCard {
+  background: #18181f;
+  border: 1px solid #2a2a35;
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.statCard:hover { border-color: #444; }
+
+.statNum {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #f0f0f8;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.statLabel {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #666;
+}
+
+.pending     { border-left: 3px solid #f59e0b; }
+.in_progress { border-left: 3px solid #3b82f6; }
+.done        { border-left: 3px solid #10b981; }
+
+/* Filters */
+.filters {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.filterBtn {
+  background: #18181f;
+  border: 1px solid #2a2a35;
+  border-radius: 6px;
+  padding: 0.4rem 0.9rem;
+  color: #888;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.15s;
+}
+
+.filterBtn:hover { border-color: #555; color: #ccc; }
+
+.filterBtn.active {
+  background: #a78bfa22;
+  border-color: #a78bfa;
+  color: #c4b5fd;
+}
+
+.badge {
+  background: #2a2a35;
+  border-radius: 4px;
+  padding: 0.05rem 0.35rem;
+  font-size: 0.75rem;
+}
+
+/* Task grid */
+.taskGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.loading, .error, .empty {
+  text-align: center;
+  padding: 3rem;
+  color: #555;
+}
+
+.error { color: #f87171; }
+
+@media (max-width: 500px) {
+  .stats { grid-template-columns: 1fr; }
+}

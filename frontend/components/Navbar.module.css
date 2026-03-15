@@ -1,0 +1,65 @@
+/* Navbar.module.css */
+
+.nav {
+  background: #18181f;
+  border-bottom: 1px solid #2a2a35;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.brandIcon {
+  color: #a78bfa;
+  font-size: 1.1rem;
+}
+
+.brandName {
+  font-family: 'Georgia', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #f0f0f8;
+  letter-spacing: -0.3px;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.userName {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.logoutBtn {
+  background: none;
+  border: 1px solid #2a2a35;
+  border-radius: 6px;
+  padding: 0.35rem 0.8rem;
+  color: #888;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.logoutBtn:hover {
+  border-color: #f87171;
+  color: #f87171;
+}

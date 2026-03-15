@@ -1,0 +1,96 @@
+/* TaskCard.module.css */
+
+.card {
+  background: #18181f;
+  border: 1px solid #2a2a35;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.card:hover {
+  border-color: var(--status-color, #444);
+  transform: translateY(-2px);
+}
+
+.statusBar {
+  height: 3px;
+  background: var(--status-color, #444);
+}
+
+.body {
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.statusBadge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  align-self: flex-start;
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #f0f0f8;
+  margin: 0;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.description {
+  font-size: 0.85rem;
+  color: #888;
+  margin: 0;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;    /* trunca em 2 linhas */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #22222c;
+}
+
+.date {
+  font-size: 0.75rem;
+  color: #555;
+}
+
+.actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.editBtn, .deleteBtn {
+  background: none;
+  border: 1px solid #2a2a35;
+  border-radius: 6px;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.15s;
+}
+
+.editBtn { color: #a78bfa; }
+.editBtn:hover { background: #a78bfa22; border-color: #a78bfa; }
+
+.deleteBtn { color: #f87171; }
+.deleteBtn:hover { background: #f8717122; border-color: #f87171; }
