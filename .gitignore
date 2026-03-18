@@ -1,0 +1,37 @@
+# ─── Dependências ────────────────────────────────────────────────
+# Geradas pelo "npm install" — nunca sobem para o repositório.
+# Qualquer pessoa que clonar o projeto roda "npm install" e recria.
+node_modules/
+
+# ─── Variáveis de ambiente ────────────────────────────────────────
+# Contém senhas e chaves secretas — NUNCA deve ir para o GitHub.
+# O .env.example (sem dados reais) pode e deve ser commitado.
+.env
+*.env.local
+*.env.production
+
+# ─── Build do frontend ───────────────────────────────────────────
+# Arquivos gerados pelo "npm run build" — código compilado/otimizado.
+# São gerados automaticamente, não precisam de versionamento.
+frontend/dist/
+frontend/build/
+
+# ─── Logs ────────────────────────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# ─── Sistema operacional ─────────────────────────────────────────
+# Arquivos que o Windows e o Mac criam automaticamente.
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── VS Code ─────────────────────────────────────────────────────
+# Configurações pessoais do editor — cada dev tem as suas.
+.vscode/
+*.suo
+*.user
+
+# ─── Cache do Vite ───────────────────────────────────────────────
+frontend/.vite/
