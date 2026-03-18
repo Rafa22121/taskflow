@@ -271,3 +271,114 @@ Para entender o projeto, leia nesta sequência:
 5. `frontend/src/pages/LoginPage.jsx` → tela de login
 6. `frontend/src/pages/DashboardPage.jsx` → tela principal
 7. `frontend/src/components/` → componentes reutilizáveis
+
+
+## 2. O que instalar na sua máquina
+
+Você vai precisar de quatro coisas. Vou explicar o que é cada uma e como instalar.
+
+---
+
+### 1. Node.js
+
+**O que é:** um ambiente que permite rodar JavaScript fora do navegador. Sem ele, seu computador não entende arquivos `.js` no terminal, e o backend não funciona.
+
+**O que vem junto:** quando você instala o Node, ele traz automaticamente o **npm** (Node Package Manager) — o gerenciador de pacotes que baixa as bibliotecas como Express, bcrypt, etc.
+
+**Como instalar:** acesse `nodejs.org` e baixe a versão **LTS** (Long Term Support). É a mais estável.
+
+Para confirmar que instalou certo, abra o terminal do VS Code (`Ctrl + '`) e rode:
+
+```bash
+node --version   # deve mostrar algo como v20.x.x
+npm --version    # deve mostrar algo como 10.x.x
+```
+
+--- 
+
+### 2. MySQL
+
+**O que é:** o banco de dados em si. O servidor que fica rodando na sua máquina e armazena os dados.
+
+**Como instalar:** a forma mais fácil é pelo **MySQL Installer**. Acesse `dev.mysql.com/downloads/installer`, baixe o installer e durante a instalação escolha a opção **Developer Default**. Ele vai instalar o servidor MySQL e o MySQL Workbench (interface visual para ver o banco).
+
+Durante a instalação ele vai pedir para você criar uma senha para o usuário `root` — anote essa senha, você vai precisar no arquivo `.env` do projeto.
+My_sql_password_4_dev_projects
+
+Para confirmar:
+
+```bash
+mysql --version  # deve mostrar algo como mysql  Ver 8.x.x
+```
+
+---
+
+### 3. Git (recomendado)
+
+**O que é:** controle de versão. Não é obrigatório para rodar o projeto agora, mas é essencial no dia a dia de qualquer dev — você vai precisar em breve.
+
+**Como instalar:** acesse `git-scm.com` e baixe o instalador para Windows.
+
+```bash
+git --version  # deve mostrar git version 2.x.x
+```
+---
+
+### 4. As dependências do projeto (npm install)
+
+Esse passo não é um download manual — o próprio npm faz o trabalho. Cada pasta que tem um `package.json` precisa ter suas dependências instaladas. Você roda um comando dentro de cada pasta:
+
+```bash
+# No terminal, entre na pasta do backend
+cd taskflow/backend
+npm install
+# O npm lê o package.json e baixa todas as bibliotecas
+# (express, bcryptjs, jsonwebtoken, mysql2, etc.)
+# Elas ficam numa pasta chamada node_modules/
+
+# Depois entre na pasta do frontend
+cd ../frontend
+npm install
+# Baixa react, react-router-dom, axios, vite, etc.
+```
+
+A pasta `node_modules` é gerada automaticamente e pode ter centenas de MB. Por isso ela **nunca vai para o GitHub** — o `.gitignore` a exclui. Qualquer pessoa que clonar o projeto roda `npm install` e recria a pasta.
+
+---
+
+### Ordem de configuração para rodar o projeto
+
+Com tudo instalado, a sequência é:
+
+```bash
+# 1. Criar o banco de dados
+# Abra o MySQL Workbench, conecte, e execute o conteúdo de database/schema.sql
+
+# 2. Configurar as variáveis de ambiente do backend
+cd taskflow/backend
+cp .env.example .env
+# Abra o .env no VS Code e preencha DB_PASSWORD com sua senha do MySQL
+
+# 3. Instalar dependências do backend e rodar
+cd taskflow/backend
+npm install
+npm run dev     # servidor rodando em http://localhost:3001
+
+# 4. Em outro terminal, instalar dependências do frontend e rodar
+cd taskflow/frontend
+npm install
+npm run dev     # interface rodando em http://localhost:5173
+```
+
+Abra `http://localhost:5173` no navegador e o projeto estará funcionando.
+
+---
+
+### Extensões úteis no VS Code
+
+Já que você tem o VS Code, algumas extensões vão facilitar muito sua vida:
+
+- **ESLint** — aponta erros de JavaScript em tempo real
+- **Prettier** — formata o código automaticamente ao salvar
+- **ES7+ React Snippets** — atalhos para criar componentes React rapidamente
+- **MySQL** (de Weijan Chen) — permite ver e consultar o banco direto no VS Code
